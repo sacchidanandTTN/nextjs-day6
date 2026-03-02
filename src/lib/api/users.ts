@@ -1,15 +1,23 @@
 import { User } from "@/app/types/user";
 
 export async function fetchUsers(): Promise<User[]> {
-    const res = await fetch("https://jsonplaceholder.typicode.com/users", {
-        cache: "no-store"
-    });
+    try {
+        
+        const res = await fetch("https://jsonplaceholder.typicode.com/users", {
+            cache: "no-store"
+        });
+        if (!res.ok) {
+            throw new Error("Failed to fetch users");
+        }
 
-    if (!res.ok) {
+        return await res.json()
 
-
-        throw new Error("Failed to fetch users");
+    } catch (error) {
+        throw new Error(
+            error instanceof Error 
+            ? error.message
+            : "Unexpected error while fetching users"
+        )
     }
 
-    return res.json()
 }

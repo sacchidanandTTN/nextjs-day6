@@ -23,9 +23,21 @@ export default  function DashboardPage(){
 
     useEffect(()=>{
         async function loadUsers() {
-            const data = await fetchUsers();
-            setUser(data);
-            setLoading(false);
+            try {
+                const data = await fetchUsers();
+                setUser(data);
+
+                
+            } catch (error) {
+                 console.error(
+            error instanceof Error 
+            ? error.message
+            : "Unexpected error while fetching users"
+        )
+            }finally{
+
+                setLoading(false);
+            }
         }
 
         loadUsers()
